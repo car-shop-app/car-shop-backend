@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: CarDatabase
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    rest:
+      base-path: /api
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+jwt:
+  secret: ${JWT_SECRET}
+app:
+  cors:
+    allowed-origins: http://localhost:5173      # comma-separated; production front-end origin(s)
+  auth:
+    cookie-secure: false                        # MUST be true in production (HTTPS)
+    refresh-idle-minutes: 30                    # idle timeout (server-enforced)
+    session-max-hours: 8                        # absolute session cap
+    refresh-grace-seconds: 10                   # tolerated replay window for concurrent refreshes

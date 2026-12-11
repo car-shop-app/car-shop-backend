@@ -1,0 +1,137 @@
+# =========================
+# Spring Boot / Maven
+# =========================
+HELP.md
+target/
+build/
+.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# =========================
+# Java
+# =========================
+*.class
+*.jar
+*.war
+*.ear
+
+# =========================
+# Gradle
+# =========================
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+log/
+
+# =========================
+# IntelliJ IDEA
+# =========================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# =========================
+# Eclipse / STS
+# =========================
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+.apt_generated
+
+# =========================
+# NetBeans
+# =========================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# =========================
+# VS Code
+# =========================
+.vscode/
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.*
+*.env
+!.env.example
+
+# =========================
+# Spring Boot Configuration
+# =========================
+application-local.yml
+application-local.yaml
+application-local.properties
+
+application-dev.yml
+application-dev.yaml
+application-dev.properties
+
+application-prod.yml
+application-prod.yaml
+application-prod.properties
+
+# =========================
+# Keystore / Security Files
+# =========================
+*.jks
+*.p12
+*.pfx
+*.key
+*.pem
+
+# =========================
+# Authentication Cookies
+# =========================
+jar.txt
+cookies.txt
+cookiejar.txt
+
+# =========================
+# Local Database Files
+# =========================
+*.db
+*.h2.db
+*.mv.db
+*.trace.db
+
+# =========================
+# Temporary / Backup Files
+# =========================
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+# IntelliJ local run configurations
+.run/
