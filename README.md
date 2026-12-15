@@ -547,3 +547,14 @@ GitHub organization: https://github.com/car-shop-app
 Active incremental development.
 
 The initial `v1.0.0` baseline was verified locally with the frontend before being committed and tagged.
+
+
+#### Alternative: a local `.env` file
+
+To run from the terminal or any IDE without exporting variables, copy the example file and fill in your own values:
+
+```bash
+cp .env.example .env
+```
+
+`.env` is ignored by Git and must never be committed. Do not put quotes around values. Environment variables that are set in your shell or IDE take priority over values in `.env`.
