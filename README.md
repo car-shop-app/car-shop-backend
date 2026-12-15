@@ -234,13 +234,16 @@ Configure every required environment variable referenced by the application.
 
 Typical configuration includes:
 
-| Configuration | Purpose |
+| Variable | Purpose |
 |---|---|
-| Database URL | MySQL connection URL |
-| Database username | Database authentication |
-| Database password | Database authentication |
-| JWT signing secret | Access token signing and validation |
-| Token settings | Access and refresh token configuration |
+| `DB_HOST` | MySQL host |
+| `DB_PORT` | MySQL port |
+| `DB_NAME` | Database name |
+| `DB_USERNAME` | Database username |
+| `DB_PASSWORD` | Database password |
+| `JWT_SECRET` | Secret used to sign access tokens (at least 32 random characters) |
+
+Generate a signing secret with `openssl rand -base64 48`. Never commit it.
 
 The exact environment variable names and required settings are defined by the current application configuration.
 
@@ -290,12 +293,18 @@ The actual port may differ depending on local configuration.
 
 The application uses REST APIs to communicate with the frontend.
 
-Known baseline endpoints include:
+Known endpoints include:
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/login` | Authenticate a user |
-| GET | `/api/cars` | Retrieve vehicle inventory |
+| Method | Endpoint | Purpose | Access |
+|---|---|---|---|
+| POST | `/login` | Authenticate. Returns an access token and the user in the response body and sets the refresh token as an httpOnly cookie | Public |
+| POST | `/auth/refresh` | Rotate the refresh token cookie and return a new access token | Refresh cookie and `X-Requested-With` header |
+| POST | `/auth/logout` | Revoke the refresh token and clear the cookie | Refresh cookie and `X-Requested-With` header |
+| POST | `/auth/logout-all` | Revoke every session of the authenticated user | Authenticated |
+| GET | `/auth/me` | Return the current username and authorities | Authenticated |
+| GET | `/api/cars` | Retrieve vehicle inventory | Authenticated |
+| POST | `/api/cars` | Create a vehicle | Authenticated |
+| PUT, PATCH, DELETE | `/api/cars/**` | Update or delete a vehicle | `ROLE_ADMIN` |
 
 Refer to the current controllers, repositories, and Spring Security configuration for the complete API contract, authentication requirements, and supported operations.
 
@@ -316,6 +325,25 @@ The baseline authentication architecture includes:
 - Protected REST endpoints.
 
 The frontend and backend must maintain compatible authentication and session management behavior.
+
+### Token and session design
+
+- The access token is a signed JWT that expires after 15 minutes. It carries the user's authorities and is sent in the `Authorization: Bearer` header.
+- The refresh token is a random value returned only as an httpOnly cookie (`SameSite=Strict`, `Path=/auth`). It is never in the response body. The server stores only its SHA-256 hash.
+- Every refresh rotates the token. Replaying an already-used token after a short grace window revokes all sessions of that user.
+- The cookie endpoints (`/auth/refresh`, `/auth/logout`) require the `X-Requested-With` header as a CSRF defence.
+- A user's role comes from `AppUser.role` and is mapped to a Spring authority, for example `ADMIN` becomes `ROLE_ADMIN`.
+- Updating or deleting cars (`PUT`, `PATCH`, `DELETE` on `/api/**`) requires `ROLE_ADMIN`.
+
+Session and CORS settings in `application.yaml`:
+
+| Property | Purpose |
+|---|---|
+| `app.cors.allowed-origins` | Allowed frontend origins (comma-separated) |
+| `app.auth.cookie-secure` | Sets the `Secure` cookie flag. Must be `true` in production (HTTPS) |
+| `app.auth.refresh-idle-minutes` | Server-enforced idle timeout of a refresh token |
+| `app.auth.session-max-hours` | Absolute session lifetime |
+| `app.auth.refresh-grace-seconds` | Tolerated replay window for concurrent refreshes |
 
 Sensitive credentials, signing secrets, tokens, and private keys must remain outside version control.
 
@@ -350,6 +378,8 @@ On Windows PowerShell:
 ```
 
 Tests may require dedicated environment variables and test database configuration.
+
+The tests run with the `test` profile against an in-memory H2 database and a test-only JWT secret defined in `src/test/resources/application-test.yaml`. No MySQL server or environment variables are needed to run `./mvnw clean test`.
 
 Review:
 
