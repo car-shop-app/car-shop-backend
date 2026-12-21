@@ -575,6 +575,20 @@ Describe relevant security implications.
 Provide actual commands and results.
 Identify failed or unexecuted checks.
 
+### Tests with every change
+
+Every pull request that changes code must include tests for that change in the same pull request.
+
+- New functionality: tests for the success path, validation and edge cases, and the error path. Protected functionality also needs a test that access is denied.
+- Bug fixes: a regression test that fails without the fix and passes with it.
+- Changed behaviour: update the existing tests to the new behaviour and add tests for new cases. Never weaken assertions to make tests pass.
+- Refactoring: existing tests must pass unchanged. If the code has no tests, add them in a separate commit before refactoring.
+- Security-sensitive changes: include allowed and denied cases, and malformed or expired input.
+
+Documentation-only and CI-configuration-only changes may omit tests, but the pull request must state why and show how the change was verified.
+
+Tests are not postponed to a later pull request. Do not merge a change that leaves new code untested.
+
 ## Related Pull Requests
 
 Link the related frontend pull request, if applicable.
