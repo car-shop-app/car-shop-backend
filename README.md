@@ -391,6 +391,18 @@ Environment variables configured in an IDE application run configuration may not
 
 Do not execute destructive integration tests against production or important development data.
 
+## Continuous Integration
+
+![CI](https://github.com/car-shop-app/car-shop-backend/actions/workflows/ci.yml/badge.svg)
+
+Every pull request and every push to `main` runs the **CI** workflow (`.github/workflows/ci.yml`) on GitHub Actions with Java 17:
+
+```bash
+./mvnw clean verify
+```
+
+The tests use an in-memory H2 database and a test-only JWT secret, so the workflow needs no secrets or external services. Run the same command locally before opening a pull request.
+
 ## Build
 
 Create the application package.
